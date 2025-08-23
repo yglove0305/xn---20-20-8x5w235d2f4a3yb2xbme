@@ -1,123 +1,218 @@
-<style>
-/* ===== 기본 레이아웃 ===== */
-body {
-  font-family: 'Segoe UI', 'Malgun Gothic', sans-serif;
-  background: linear-gradient(180deg, #f9fbfd, #e6f0ff);
-  margin: 0;
-  padding: 0;
-  color: #333;
-}
-
-/* 페이지 컨텐츠 정렬 */
-.container {
-  max-width: 800px;
-  margin: auto;
-  padding: 20px;
-  text-align: center;
-}
-
-/* ===== 제목 스타일 ===== */
-h1 {
-  font-size: 2.5em;
-  font-weight: bold;
-  color: #007bff;
-  margin: 20px 0;
-  text-shadow: 1px 1px 3px rgba(0, 123, 255, 0.2);
-}
-
-/* ===== 본문 스타일 ===== */
-p {
-  font-size: 1.1em;
-  line-height: 1.6;
-  margin-bottom: 15px;
-}
-
-.separator {
-  font-size: 1.5em;
-  color: #ccc;
-  margin: 20px 0;
-}
-
-/* ===== 버튼 공통 스타일 ===== */
-a {
-  display: inline-block;
-  text-decoration: none;
-  color: #fff;
-  background: linear-gradient(135deg, #007bff, #00c6ff);
-  padding: 12px 24px;
-  border-radius: 8px;
-  font-weight: bold;
-  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
-  margin: 10px;
-  transition: all 0.3s ease;
-}
-
-/* 버튼 호버 효과 */
-a:hover {
-  background: linear-gradient(135deg, #0056b3, #0099cc);
-  transform: translateY(-3px) scale(1.03);
-  box-shadow: 0 6px 18px rgba(0, 123, 255, 0.4);
-}
-
-/* 버튼 클릭 시 */
-a:active {
-  transform: translateY(0px) scale(0.98);
-}
-
-/* ===== 카드 스타일 (게임별 박스) ===== */
-.game-card {
-  background: #fff;
-  border-radius: 10px;
-  padding: 20px;
-  box-shadow: 0 3px 8px rgba(0,0,0,0.05);
-  margin-bottom: 20px;
-  transition: box-shadow 0.3s ease, transform 0.3s ease;
-}
-
-.game-card:hover {
-  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
-  transform: translateY(-5px);
-}
-
-/* ===== 반응형 디자인 ===== */
-@media (max-width: 600px) {
-  h1 {
-    font-size: 2em;
-  }
-  a {
-    padding: 10px 18px;
-    font-size: 0.95em;
-  }
-}
-
-</style>
-<h1>온리인 미니 웹게임 들</h1>
+<!DOCTYPE html>
+<html lang="ko">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>온라인 미니 웹게임</title>
   <meta property="og:image" content="https://th.bing.com/th/id/R.f5859a57a426146fba5b5d3ad2320c57?rik=%2fSnGL%2bpqSOevmw&riu=http%3a%2f%2fwww.urbanbrush.net%2fweb%2fwp-content%2fuploads%2fedd%2f2018%2f07%2fweb-20180702122005224775.png&ehk=A6yoPOWbRKTmz2csLXwp2TvaLLA0JqHQRyyB0DeKM5g%3d&risl=&pid=ImgRaw&r=0">
   <meta property="og:title" content="온라인 미니 웹게임">
-  <meta property="og:description" content="미니 웹게임을 플레이 해보실수 있습니다.">
+  <meta property="og:description" content="다양한 미니 웹게임을 즐겨보세요!">
+
+  <style>
+    body {
+      font-family: 'Segoe UI', 'Malgun Gothic', sans-serif;
+      background: linear-gradient(180deg, #f9fbfd, #e6f0ff);
+      margin: 0;
+      padding: 0;
+      color: #333;
+      transition: background 0.5s, color 0.5s;
+    }
+
+    /* 다크모드 */
+    body.dark {
+      background: #121212;
+      color: #f0f0f0;
+    }
+
+    header {
+      background: linear-gradient(135deg, #007bff, #00c6ff);
+      color: white;
+      padding: 20px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5em;
+      animation: fadeInDown 1s ease;
+    }
+
+    @keyframes fadeInDown {
+      from {opacity: 0; transform: translateY(-20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    /* 공지 슬라이드 */
+    .notice {
+      background: #fffae6;
+      border: 1px solid #ffd700;
+      padding: 10px;
+      margin: 20px 0;
+      border-radius: 8px;
+      overflow: hidden;
+      height: 40px;
+      position: relative;
+    }
+    .notice p {
+      position: absolute;
+      width: 100%;
+      animation: slideNotice 10s linear infinite;
+    }
+    @keyframes slideNotice {
+      0% {top: 0;}
+      25% {top: -40px;}
+      50% {top: -80px;}
+      75% {top: -120px;}
+      100% {top: 0;}
+    }
+
+    /* 검색창 */
+    .search-box {
+      text-align: center;
+      margin: 20px 0;
+    }
+    .search-box input {
+      padding: 10px;
+      width: 60%;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1em;
+    }
+
+    /* 게임 카드 */
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .game-card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .game-card:hover {
+      transform: translateY(-5px) scale(1.03);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+    .game-card a {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 20px;
+      background: linear-gradient(135deg, #007bff, #00c6ff);
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    .game-card a:hover {
+      background: linear-gradient(135deg, #0056b3, #0099cc);
+    }
+
+    /* 다크모드 버튼 */
+    .dark-toggle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.2em;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      font-size: 0.9em;
+      color: #666;
+    }
+  </style>
 </head>
-<p>안녕하세요. 온라인 웹게임 페이지 관리자 입니다.</p>
-<p>아래 보신 바로가기 링크들은 전부 저의 페이지 입니다.<p>
-<p>재밌게 플레이 해주셨으면 좋겠습니다. 읽어주셔서 감사합니다.</p>
+<body>
+  <header>
+    <h1>🎮 온라인 미니 웹게임</h1>
+    <p>다양한 게임을 무료로 즐기세요!</p>
+  </header>
 
-<h2>최신 게임 소식</h2>
-<p>슈퍼마리오의 버그 가 발견 되었습니다.</p>
-<p>실시간으로 모든 게임의 버그를 수정하고 있으니 </p>
-<p>게임이 작동하지 않을수도 있습니다.</p>
-<a href="/games/할리갈리" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: white; background-color: #007bff; padding: 10px 20px; border-radius: 5px;">
-  할리갈리 게임 플레이
-</a>
-<a href="/games/틱텍토" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: white; background-color: #007bff; padding: 10px 20px; border-radius: 5px;">
-  틱텍토 게임 플레이
-</a>
-<p>ㅡㅡ</p>
-<a href="/games/돌림판" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: white; background-color: #007bff; padding: 10px 20px; border-radius: 5px;">
-  돌림판 게임 플레이
-</a>
-</a>
-<a href="/games/슈퍼마리오" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: white; background-color: #007bff; padding: 10px 20px; border-radius: 5px;">
-  슈퍼마리오 게임 플레이
-</a>
+  <div class="container">
+    <!-- 공지 -->
+    <div class="notice">
+      <p>🚀 새로운 스피드 클릭게임 추가!</p>
+      <p>🛠 모든 버그 패치 완료!</p>
+      <p>🎯 매주 새로운 게임 업데이트!</p>
+      <p>💡 버그 제보는 상단 버튼 클릭!</p>
+    </div>
 
-<footer>2025 webgames team</footer>
+    <!-- 검색 -->
+    <div class="search-box">
+      <input type="text" id="search" placeholder="게임 검색...">
+    </div>
+
+    <!-- 게임 카드 -->
+    <div class="game-grid" id="gameList">
+      <div class="game-card">
+        <h3>할리갈리</h3>
+        <a href="/games/할리갈리" target="_blank">게임 플레이</a>
+      </div>
+      <div class="game-card">
+        <h3>틱택토</h3>
+        <a href="/games/틱텍토" target="_blank">게임 플레이</a>
+      </div>
+      <div class="game-card">
+        <h3>돌림판</h3>
+        <a href="/games/돌림판" target="_blank">게임 플레이</a>
+      </div>
+      <div class="game-card">
+        <h3>슈퍼마리오</h3>
+        <a href="/games/슈퍼마리오" target="_blank">게임 플레이</a>
+      </div>
+      <div class="game-card">
+        <h3>스피드 클릭게임</h3>
+        <a href="/games/터치게임" target="_blank">게임 플레이</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 다크모드 버튼 -->
+  <button class="dark-toggle" onclick="toggleDark()">🌙</button>
+
+  <footer>
+    <p>© 2025 온라인 미니 웹게임 | 모든 권리 보유</p>
+  </footer>
+
+  <script>
+    // 다크모드 토글
+    function toggleDark() {
+      document.body.classList.toggle('dark');
+    }
+
+    // 검색 기능
+    document.getElementById('search').addEventListener('input', function() {
+      let keyword = this.value.toLowerCase();
+      let games = document.querySelectorAll('.game-card');
+      games.forEach(game => {
+        let title = game.querySelector('h3').innerText.toLowerCase();
+        game.style.display = title.includes(keyword) ? '' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>
